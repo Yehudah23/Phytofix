@@ -12,11 +12,11 @@ export interface Product {
 export const PRODUCTS: Product[] = [
 	{
 		id: 'akoril-herbal-capsule',
-		name: 'Akoril Herbal Capsule',
+		name: 'Arkoril Herbal Capsule',
 		type: 'Herbal supplement',
 		price: 25000,
 		image: '/Akoril Herbal Capsule.jpeg',
-		alt: 'Akoril Herbal Capsule',
+		alt: 'Arkoril Herbal Capsule',
 		description: 'A botanical capsule blend.',
 		featured: true,
 	},

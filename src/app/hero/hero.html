@@ -1,11 +1,11 @@
 <main class="hero-page">
 	<section class="hero-intro">
 		<div class="hero-copy">
-			<p class="eyebrow">Plant care, made more thoughtful</p>
+			<p class="eyebrow">Botanical wellness, made thoughtfully</p>
 			<h1>Nature's healing power.</h1>
-			<p class="hero-lede">Phytofix brings natural treatments, clear guidance, and a calmer way to help your plants thrive.</p>
+			<p class="hero-lede">Phytofix brings botanical capsules and herbal tea to everyday wellness routines.</p>
 			<div class="hero-actions">
-				<a class="primary-link" routerLink="/products">Explore treatments <span aria-hidden="true">↗</span></a>
+				<a class="primary-link" routerLink="/products">Explore products <span aria-hidden="true">↗</span></a>
 				<a class="text-link" routerLink="/about">How we work <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
@@ -14,7 +14,7 @@
 				<div class="carousel-track" [style.transform]="'translateX(-' + current() * 100 + '%)'">
 					@for (slide of slides; track slide.src; let i = $index) {
 						<div class="carousel-slide">
-							<img [attr.src]="i === current() ? slide.src : null" [alt]="slide.alt" class="hero-image" [loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : 'auto'" decoding="async" />
+							<img [attr.src]="i === current() ? slide.src : null" [alt]="slide.alt" class="hero-image" [class.hero-image-wide]="i === 0" [loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : 'auto'" decoding="async" />
 							<div class="carousel-caption">{{ slide.caption }}</div>
 						</div>
 					}

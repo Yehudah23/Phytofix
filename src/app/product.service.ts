@@ -6,6 +6,7 @@ const LEGACY_PRODUCT_REPLACEMENTS: Readonly<Record<string, Product>> = {
   'fix-it herbal capsule': PRODUCTS[0],
   'glucofix herbal capsule': PRODUCTS[1],
   'phytogold tea': PRODUCTS[2],
+  'phytogoldtea': PRODUCTS[2],
 };
 
 @Injectable({ providedIn: 'root' })
