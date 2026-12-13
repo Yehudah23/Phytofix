@@ -18,10 +18,10 @@ describe('ProductService', () => {
     const service = TestBed.inject(ProductService);
     await service.load();
 
-    expect(service.products().map(({ id, name, image }) => ({ id, name, image }))).toEqual([
-      { id: '1', name: 'Arkoril Herbal Capsule', image: '/Akoril Herbal Capsule.jpeg' },
-      { id: '2', name: 'Morvia Herbal Capsule', image: '/Morvia Herbal Capsule.jpeg' },
-      { id: '3', name: 'Phyto Gold Tea', image: '/Phyto Gold tea.jpeg' },
+    expect(service.products().map(({ id, name, price, image }) => ({ id, name, price, image }))).toEqual([
+      { id: '1', name: 'Arkoril Herbal Capsule', price: 25000, image: '/Akoril Herbal Capsule.jpeg' },
+      { id: '2', name: 'Morvia Herbal Capsule', price: 25000, image: '/Morvia Herbal Capsule.jpeg' },
+      { id: '3', name: 'PhytoGold Tea', price: 10000, image: '/Phyto Gold tea.jpeg' },
     ]);
   });
 });

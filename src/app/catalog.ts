@@ -31,11 +31,11 @@ export const PRODUCTS: Product[] = [
 	},
 	{
 		id: 'phyto-gold-tea',
-		name: 'Phyto Gold Tea',
+		name: 'PhytoGold Tea',
 		type: 'Botanical infusion',
-		price: 8500,
+		price: 10000,
 		image: '/Phyto Gold tea.jpeg',
-		alt: 'Phyto Gold tea',
+		alt: 'PhytoGold Tea',
 		description: 'A herbal botanical infusion.',
 	},
 ];

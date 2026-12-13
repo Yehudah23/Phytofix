@@ -8,10 +8,10 @@ export interface CarouselSlide {
 }
 
 const SLIDES: CarouselSlide[] = [
-  { src: '/WhatsApp Image 2026-12-02 at 13.16.28.jpeg', alt: 'Arkoril, Morvia and Phyto Gold products', caption: 'Our botanical products' },
+  { src: '/WhatsApp Image 2026-12-02 at 13.16.28.jpeg', alt: 'Arkoril, Morvia and PhytoGold products', caption: 'Our botanical products' },
   { src: '/Akoril Herbal Capsule.jpeg', alt: 'Arkoril Herbal Capsule', caption: 'Arkoril Herbal Capsule' },
   { src: '/Morvia Herbal Capsule.jpeg', alt: 'Morvia Herbal Capsule', caption: 'Morvia Herbal Capsule' },
-  { src: '/Phyto Gold tea.jpeg', alt: 'Phyto Gold tea', caption: 'Phyto Gold Tea' },
+  { src: '/Phyto Gold tea.jpeg', alt: 'PhytoGold Tea', caption: 'PhytoGold Tea' },
 ];
 
 const INTERVAL_MS = 4500;

@@ -25,7 +25,7 @@ export class ProductService {
       const products = await this.api.request<Product[]>('GET', '/products');
       this.products.set(products.map((product) => {
         const replacement = LEGACY_PRODUCT_REPLACEMENTS[product.name.trim().toLowerCase()];
-        return replacement ? { ...replacement, id: product.id } : product;
+        return replacement ? { ...replacement, id: product.id, price: product.price } : product;
       }));
     } catch (error: unknown) {
       console.error('Unable to load products from the Laravel API.', error);
