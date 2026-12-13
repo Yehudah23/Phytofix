@@ -8,9 +8,9 @@ export interface CarouselSlide {
 }
 
 const SLIDES: CarouselSlide[] = [
-  { src: '/fix-it.webp', alt: 'Fix-It plant care product', caption: 'Fix-It' },
-  { src: '/product 2.webp', alt: 'Glucofix product', caption: 'Glucofix' },
-  { src: '/product 3.webp', alt: 'PhytoGold Tea', caption: 'PhytoGold Tea' },
+  { src: '/Akoril Herbal Capsule.jpeg', alt: 'Akoril Herbal Capsule', caption: 'Akoril Herbal Capsule' },
+  { src: '/Morvia Herbal Capsule.jpeg', alt: 'Morvia Herbal Capsule', caption: 'Morvia Herbal Capsule' },
+  { src: '/Phyto Gold tea.jpeg', alt: 'Phyto Gold tea', caption: 'Phyto Gold Tea' },
 ];
 
 const INTERVAL_MS = 4500;

@@ -1,6 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { ApiService } from './api.service';
-import { Product } from './catalog';
+import { Product, PRODUCTS } from './catalog';
+
+const LEGACY_PRODUCT_REPLACEMENTS: Readonly<Record<string, Product>> = {
+  'fix-it herbal capsule': PRODUCTS[0],
+  'glucofix herbal capsule': PRODUCTS[1],
+  'phytogold tea': PRODUCTS[2],
+};
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -15,10 +21,15 @@ export class ProductService {
   async load(): Promise<void> {
     this.error.set('');
     try {
-      this.products.set(await this.api.request<Product[]>('GET', '/products'));
+      const products = await this.api.request<Product[]>('GET', '/products');
+      this.products.set(products.map((product) => {
+        const replacement = LEGACY_PRODUCT_REPLACEMENTS[product.name.trim().toLowerCase()];
+        return replacement ? { ...replacement, id: product.id } : product;
+      }));
     } catch (error: unknown) {
       console.error('Unable to load products from the Laravel API.', error);
-      this.error.set('Products could not be loaded. Please try again.');
+      this.error.set('The live catalogue is unavailable. Showing the current product catalogue.');
+      this.products.set(PRODUCTS);
     }
   }
 

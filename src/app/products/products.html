@@ -1,7 +1,7 @@
 <main class="products-page">
 	<section class="products-heading">
 		<div><p class="eyebrow">The collection</p><h1>Care that earns its place.</h1></div>
-		<p>Thoughtful formulas for the moments plants need a little more attention. Start with one, build a rhythm, and watch the difference.</p>
+		<p>Explore botanical capsule blends and herbal tea made to bring nature-inspired wellness into everyday routines.</p>
 	</section>
 
 	<section class="product-grid" aria-label="Phytofix products">
@@ -14,8 +14,12 @@
 					<img [src]="product.image" [alt]="product.alt" loading="lazy" decoding="async" />
 				</div>
 				<div class="product-meta">
+					<p class="product-type">{{ product.type }}</p>
 					<h2>{{ product.name }}</h2>
 					<p class="product-price">{{ formatPrice(product.price) }}</p>
+					@if (product.description) {
+						<p>{{ product.description }}</p>
+					}
 					<div class="product-buy">
 						<div class="qty-stepper">
 							<button type="button" (click)="changeQuantity(product, -1)" aria-label="Decrease quantity">−</button>
@@ -53,7 +57,7 @@
 
 	<section class="routine-band">
 		<span class="routine-mark">✦</span>
-		<div><p class="eyebrow">A considered routine</p><h2>Less guesswork.<br />More growing.</h2></div>
-		<p>Every Phytofix product is made to be easy to understand, easy to use, and kind to the living systems it supports.</p>
+		<div><p class="eyebrow">An everyday ritual</p><h2>Botanical care.<br />Made simple.</h2></div>
+		<p>Explore our capsule blends and herbal tea, and find a thoughtful addition to your everyday routine.</p>
 	</section>
 </main>

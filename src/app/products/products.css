@@ -19,12 +19,12 @@
 .product-meta a { color: var(--forest); font-size: .73rem; font-weight: 700; text-decoration: none; transition: color .2s ease; }
 .product-meta a:hover { color: var(--forest-deep); }
 .product-meta a span { color: var(--gold-deep); margin-left: 7px; }
-.product-buy { align-items: center; display: flex; gap: 14px; justify-content: space-between; }
+.product-buy { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
 .qty-stepper { align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; display: flex; gap: 12px; padding: 5px 9px; }
 .qty-stepper button { background: var(--sage); border: 0; border-radius: 50%; color: var(--forest); cursor: pointer; font-size: .95rem; height: 24px; line-height: 1; width: 24px; }
 .qty-stepper button:hover { background: var(--forest-soft); color: white; }
 .qty-stepper span { font: 600 .82rem var(--sans); min-width: 14px; text-align: center; }
-.add-button { background: var(--forest); border: 0; border-radius: 3px; color: white; cursor: pointer; font: 700 .72rem var(--sans); padding: 12px 14px; transition: background .2s ease; white-space: nowrap; }
+.add-button { background: var(--forest); border: 0; border-radius: 3px; color: white; cursor: pointer; flex: 1 1 100px; font: 700 .72rem var(--sans); min-width: 0; padding: 12px 14px; transition: background .2s ease; white-space: nowrap; }
 .add-button:hover { background: var(--forest-deep); }
 .add-button span { color: var(--gold); font-size: .95rem; margin-left: 6px; }
 .auth-choice { background: var(--paper); border: 1px solid var(--line); margin-top: 28px; padding: 32px; position: relative; }
@@ -46,4 +46,8 @@
 	.product-image { height: 300px; }
 	.routine-band { grid-template-columns: auto 1fr; }
 	.routine-band > p { grid-column: 2; }
+}
+
+@media (min-width: 801px) and (max-width: 1050px) {
+	.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -25,7 +25,7 @@ PHYTOFIX Ltd.'s participation provided an opportunity to introduce its botanical
 
 Three Products Receive Positive Market Response
 
-The company presented three products from its growing portfolio: GLUCOFIX Herbal Capsule, PhytoGold Tea and FIX-IT Herbal Capsule. The products attracted considerable interest and recorded encouraging patronage throughout the event.
+The company presented three products from its growing portfolio: Akoril Herbal Capsule, Morvia Herbal Capsule and Phyto Gold Tea. The products attracted considerable interest and recorded encouraging patronage throughout the event.
 
 The positive response provided an important opportunity for the company to connect with consumers, showcase its product range and strengthen awareness of its brand within a science-focused environment.
 
