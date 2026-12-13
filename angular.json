@@ -74,7 +74,8 @@
               "buildTarget": "Phytofix:build:production"
             },
             "development": {
-              "buildTarget": "Phytofix:build:development"
+              "buildTarget": "Phytofix:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

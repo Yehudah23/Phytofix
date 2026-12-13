@@ -12,6 +12,23 @@ interface AuthResponse {
   token: string;
 }
 
+export function getGoogleAuthHttpErrorMessage(error: HttpErrorResponse): string {
+  const message = error.error?.message;
+  if (typeof message === 'string' && message.trim()) {
+    return message;
+  }
+
+  if (error.status === 0) {
+    return 'Could not reach the API server. Make sure the backend is running and try again.';
+  }
+
+  if (error.status >= 500) {
+    return `The API server could not complete Google sign-in (HTTP ${error.status}). Check the backend logs.`;
+  }
+
+  return `Google sign-in request failed (HTTP ${error.status}).`;
+}
+
 export async function authenticateWithGoogle(
   api: ApiService,
   config: FirebaseOptions,
@@ -28,8 +45,8 @@ export async function authenticateWithGoogle(
       throw new Error('This website domain is not authorized for Google sign-in in Firebase Authentication.');
     }
 
-    if (error instanceof HttpErrorResponse && typeof error.error?.message === 'string') {
-      throw new Error(error.error.message);
+    if (error instanceof HttpErrorResponse) {
+      throw new Error(getGoogleAuthHttpErrorMessage(error));
     }
 
     throw error;

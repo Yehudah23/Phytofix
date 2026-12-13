@@ -4,7 +4,7 @@ Phytofix is an Angular storefront backed by a Laravel API and MySQL.
 
 ## Local development with XAMPP MySQL
 
-The Angular development build sends API requests to `http://localhost:8000/api`.
+The Angular development server proxies API requests from `/api` to the local Laravel backend at `http://127.0.0.1:8000/api`, avoiding browser CORS requests during local development.
 
 1. Start MySQL in XAMPP and create/select the local Phytofix database in phpMyAdmin.
 2. In the Laravel backend, configure the local `.env` with `DB_CONNECTION=mysql`, the XAMPP host/port, database name, and local MySQL credentials. Do not commit `.env`.
