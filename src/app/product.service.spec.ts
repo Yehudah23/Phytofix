@@ -3,6 +3,19 @@ import { ApiService } from './api.service';
 import { ProductService } from './product.service';
 
 describe('ProductService', () => {
+  it('shows the current catalogue while the API request is still pending', () => {
+    const api = { request: () => new Promise<never>(() => {}) };
+    TestBed.configureTestingModule({
+      providers: [{ provide: ApiService, useValue: api }],
+    });
+
+    const service = TestBed.inject(ProductService);
+    const phytoGold = service.products().find((product) => product.id === 'phyto-gold-tea');
+
+    expect(phytoGold?.name).toBe('PhytoGold Tea');
+    expect(phytoGold?.price).toBe(10000);
+  });
+
   it('replaces legacy product details while preserving API IDs', async () => {
     const api = {
       request: async () => [

@@ -12,7 +12,7 @@ const LEGACY_PRODUCT_REPLACEMENTS: Readonly<Record<string, Product>> = {
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private readonly api = inject(ApiService);
-  readonly products = signal<Product[]>([]);
+  readonly products = signal<Product[]>(PRODUCTS);
   readonly error = signal('');
 
   constructor() {
