@@ -1,34 +1,21 @@
 import { Routes } from '@angular/router';
-import { Hero } from './hero/hero';
-import { About } from './about/about';
-import { Products } from './products/products';
-import { Team } from './team/team';
-import { Contact } from './contact/contact';
 import { authGuard } from './auth.guard';
 import { adminGuard } from './admin.guard';
-import { Signin } from './signin/signin';
-import { Signup } from './signup/signup';
-import { Dashboard } from './dashboard/dashboard';
-import { Cart } from './cart/cart';
-import { Checkout } from './checkout/checkout';
-import { Admin } from './admin/admin';
-import { AdminLogin } from './admin-login/admin-login';
-import { NewsDetail } from './news-detail/news-detail';
 
 export const routes: Routes = [
-	{ path: '', component: Hero },
-	{ path: 'home', component: Hero },
-	{ path: 'hero', component: Hero },
-	{ path: 'about', component: About },
-	{ path: 'products', component: Products },
-	{ path: 'team', component: Team },
-	{ path: 'contact', component: Contact },
-	{ path: 'signin', component: Signin },
-	{ path: 'signup', component: Signup },
-	{ path: 'admin-login', component: AdminLogin },
-	{ path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
-	{ path: 'cart', component: Cart, canActivate: [authGuard] },
-	{ path: 'checkout', component: Checkout, canActivate: [authGuard] },
-	{ path: 'admin', component: Admin, canActivate: [adminGuard] },
-	{ path: 'news/:id', component: NewsDetail },
+	{ path: '', loadComponent: () => import('./hero/hero').then((m) => m.Hero) },
+	{ path: 'home', loadComponent: () => import('./hero/hero').then((m) => m.Hero) },
+	{ path: 'hero', loadComponent: () => import('./hero/hero').then((m) => m.Hero) },
+	{ path: 'about', loadComponent: () => import('./about/about').then((m) => m.About) },
+	{ path: 'products', loadComponent: () => import('./products/products').then((m) => m.Products) },
+	{ path: 'team', loadComponent: () => import('./team/team').then((m) => m.Team) },
+	{ path: 'contact', loadComponent: () => import('./contact/contact').then((m) => m.Contact) },
+	{ path: 'signin', loadComponent: () => import('./signin/signin').then((m) => m.Signin) },
+	{ path: 'signup', loadComponent: () => import('./signup/signup').then((m) => m.Signup) },
+	{ path: 'admin-login', loadComponent: () => import('./admin-login/admin-login').then((m) => m.AdminLogin) },
+	{ path: 'dashboard', loadComponent: () => import('./dashboard/dashboard').then((m) => m.Dashboard), canActivate: [authGuard] },
+	{ path: 'cart', loadComponent: () => import('./cart/cart').then((m) => m.Cart), canActivate: [authGuard] },
+	{ path: 'checkout', loadComponent: () => import('./checkout/checkout').then((m) => m.Checkout), canActivate: [authGuard] },
+	{ path: 'admin', loadComponent: () => import('./admin/admin').then((m) => m.Admin), canActivate: [adminGuard] },
+	{ path: 'news/:id', loadComponent: () => import('./news-detail/news-detail').then((m) => m.NewsDetail) },
 ];
