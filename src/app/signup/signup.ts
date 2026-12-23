@@ -39,6 +39,7 @@ export class Signup {
   }
 
   async signInWithGoogle(): Promise<void> {
+    if (this.loading) return;
     this.error = '';
     this.loading = true;
     try {

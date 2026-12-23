@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { getGoogleAuthHttpErrorMessage } from './firebase-google-auth';
+import { FirebaseError } from 'firebase/app';
+import { getGoogleAuthFirebaseErrorMessage, getGoogleAuthHttpErrorMessage } from './firebase-google-auth';
 
 describe('getGoogleAuthHttpErrorMessage', () => {
   it('shows the backend message when one is returned', () => {
@@ -21,5 +22,25 @@ describe('getGoogleAuthHttpErrorMessage', () => {
     const error = new HttpErrorResponse({ status: 503 });
 
     expect(getGoogleAuthHttpErrorMessage(error)).toContain('HTTP 503');
+  });
+});
+
+describe('getGoogleAuthFirebaseErrorMessage', () => {
+  it('explains how to resolve a popup closed before sign-in completes', () => {
+    const error = new FirebaseError('auth/popup-closed-by-user', 'Popup closed');
+
+    expect(getGoogleAuthFirebaseErrorMessage(error)).toContain('Authorized domains');
+  });
+
+  it('explains when a duplicate popup request cancels the previous one', () => {
+    const error = new FirebaseError('auth/cancelled-popup-request', 'Popup cancelled');
+
+    expect(getGoogleAuthFirebaseErrorMessage(error)).toContain('Another Google sign-in popup');
+  });
+
+  it('does not replace messages for unrelated Firebase errors', () => {
+    const error = new FirebaseError('auth/network-request-failed', 'Network failed');
+
+    expect(getGoogleAuthFirebaseErrorMessage(error)).toBeUndefined();
   });
 });

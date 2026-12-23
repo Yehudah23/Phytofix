@@ -16,6 +16,7 @@ interface AuthResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly api = inject(ApiService);
+  private googleSignInRequest: Promise<void> | undefined;
   readonly currentUser = signal<UserAccount | null>(this.readUser());
 
   get googleSignInConfigured(): boolean {
@@ -33,6 +34,17 @@ export class AuthService {
       throw new Error('Google sign-in is not configured. Add the Firebase web app settings to the frontend.');
     }
 
+    if (this.googleSignInRequest) return this.googleSignInRequest;
+
+    this.googleSignInRequest = this.completeGoogleSignIn();
+    try {
+      await this.googleSignInRequest;
+    } finally {
+      this.googleSignInRequest = undefined;
+    }
+  }
+
+  private async completeGoogleSignIn(): Promise<void> {
     const { authenticateWithGoogle } = await import('./firebase-google-auth');
     const response = await authenticateWithGoogle(this.api, environment.firebase);
     this.saveSession(response);

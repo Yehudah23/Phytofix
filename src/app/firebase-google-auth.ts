@@ -29,6 +29,24 @@ export function getGoogleAuthHttpErrorMessage(error: HttpErrorResponse): string 
   return `Google sign-in request failed (HTTP ${error.status}).`;
 }
 
+export function getGoogleAuthFirebaseErrorMessage(error: unknown): string | undefined {
+  if (!(error instanceof FirebaseError)) return undefined;
+
+  if (error.code === 'auth/unauthorized-domain') {
+    return 'This website domain is not authorized for Google sign-in in Firebase Authentication.';
+  }
+
+  if (error.code === 'auth/popup-closed-by-user') {
+    return 'The Google sign-in popup closed before sign-in finished. If it closed unexpectedly, add this site’s hostname under Firebase Console > Authentication > Settings > Authorized domains, and verify the Firebase authDomain configuration.';
+  }
+
+  if (error.code === 'auth/cancelled-popup-request') {
+    return 'Another Google sign-in popup was started. Close any open sign-in popup and try again.';
+  }
+
+  return undefined;
+}
+
 export async function authenticateWithGoogle(
   api: ApiService,
   config: FirebaseOptions,
@@ -41,9 +59,8 @@ export async function authenticateWithGoogle(
     const idToken = await credential.user.getIdToken();
     return await api.request<AuthResponse>('POST', '/auth/google', { id_token: idToken });
   } catch (error: unknown) {
-    if (error instanceof FirebaseError && error.code === 'auth/unauthorized-domain') {
-      throw new Error('This website domain is not authorized for Google sign-in in Firebase Authentication.');
-    }
+    const firebaseMessage = getGoogleAuthFirebaseErrorMessage(error);
+    if (firebaseMessage) throw new Error(firebaseMessage);
 
     if (error instanceof HttpErrorResponse) {
       throw new Error(getGoogleAuthHttpErrorMessage(error));
