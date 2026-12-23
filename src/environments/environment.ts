@@ -2,6 +2,6 @@ import { firebaseConfig } from './firebase-config';
 
 export const environment = {
   production: true,
-  apiUrl: '/api',
+  apiUrl: '/backend/public/api',
   firebase: firebaseConfig,
 };

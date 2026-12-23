@@ -5,6 +5,14 @@
   "framework": "angular",
   "rewrites": [
     {
+      "source": "/backend/public/api",
+      "destination": "https://phytofix-backend.onrender.com/api"
+    },
+    {
+      "source": "/backend/public/api/:path*",
+      "destination": "https://phytofix-backend.onrender.com/api/:path*"
+    },
+    {
       "source": "/api",
       "destination": "https://phytofix-backend.onrender.com/api"
     },

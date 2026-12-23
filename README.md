@@ -17,7 +17,7 @@ Contact submissions are stored in the admin inbox. To also deliver email notific
 
 Checkout saves an order request and links to WhatsApp at the company's contact number for manual confirmation. No online payment is taken, and the order is not confirmed until the team responds. Payment, delivery cost, and timing are agreed through WhatsApp.
 
-Production builds use the relative `/api` path. Vercel rewrites `/api` requests to `https://phytofix-backend.onrender.com/api`, so the browser makes same-origin requests and does not need the backend to allow the Vercel domain through CORS. Local development uses `http://localhost:8000/api` directly.
+Production builds use the relative `/backend/public/api` path for the Laravel app installed under `public_html/backend`. Vercel rewrites this path to `https://phytofix-backend.onrender.com/api`, so the browser makes same-origin requests and does not need the backend to allow the Vercel domain through CORS. Local development uses `/api`, proxied to `http://127.0.0.1:8000/api`.
 
 ## Google sign-in
 
